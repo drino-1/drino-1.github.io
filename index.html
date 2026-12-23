@@ -290,6 +290,7 @@
 
   /* Sections */
   section { padding: 48px 0; }
+  section[id] { scroll-margin-top: 70px; }
   section.alt { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
   .sec-head { margin-bottom: 24px; }
   .sec-title {
@@ -584,8 +585,9 @@
     caption-side: top;
     text-align: left;
     font-size: 13px;
+    font-weight: 600;
     color: var(--ink-muted);
-    padding: 0 0 8px;
+    padding: 10px 14px 8px;
   }
   table.data th, table.data td {
     padding: 11px 14px;
@@ -613,6 +615,8 @@
     color: var(--ink);
     font-weight: 800;
   }
+  table.data.compact { min-width: 0; }
+  table.data.compact th, table.data.compact td { padding: 10px 10px; font-size: 13.5px; }
   table.compare td.hl, table.compare th.hl {
     background: var(--brand-soft);
     color: var(--ink);
@@ -776,6 +780,7 @@
     box-shadow: var(--shadow);
   }
   section.alt .spec-wrap { background: var(--bg); box-shadow: none; }
+  .spec-wrap.table-scroll { overflow-x: auto; overflow-y: hidden; }
   table.specs {
     width: 100%;
     border-collapse: collapse;
@@ -1387,7 +1392,7 @@
       </div>
       <div class="grid-2" style="align-items: start; margin-bottom: 16px;">
         <div class="spec-wrap table-scroll">
-          <table class="data">
+          <table class="data compact">
             <caption>누수 유형별 주파수 특성 및 탐지 정확도</caption>
             <thead>
               <tr><th>누수 유형</th><th>주파수 특성</th><th class="num">탐지 정확도</th></tr>
