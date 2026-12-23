@@ -3,17 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>(주)두리이노 · 상시 누수진단시스템 오르토마트</title>
+<title>(주)두리이노 · AI 기반 스마트 상시누수탐사 시스템 오르토마트</title>
+<meta name="description" content="두리이노의 오르토마트는 AI와 IoT 기술을 접목하여 상수도 누수를 조기에 탐지하고 도시 싱크홀 위험을 사전에 방지하는 AI 기반 스마트 상시누수탐사 시스템입니다.">
+<meta property="og:title" content="(주)두리이노 · AI 기반 스마트 상시누수탐사 시스템 오르토마트">
+<meta property="og:description" content="AI 누수 탐지부터 정확한 위치 확인, 자동 알림까지 — 24시간 상시 모니터링으로 상수도 누수와 싱크홀을 예방합니다.">
+<meta property="og:url" content="https://drino.co.kr/">
+<meta property="og:image" content="https://drino.co.kr/img/hardware.jpg">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://drino.co.kr/">
 <style>
   /*
     Look exploration (three distinct directions):
     1) Deep-slate waterworks control room board with live green/red node markers
     2) Heavy cast-iron manhole cover with concentric rings and safety yellow markings
     3) Crisp white technical water-utility brochure anchored by a deep hydro-blue hero
-    Chosen: Direction #3 with #1's green/red signal indicators — matches municipal
+    Chosen: Direction #3 with #1's signal indicators — matches municipal
     waterworks credibility (서울시 상수도본부, 성동구청) while feeling modern and clean.
     Ground: #F3F6FA (light) / #0C1520 (dark), primary accent: #0B4F7A (hydro blue),
-    status signals: #138A5B (정상/Green) and #C93B3B (누수 의심/Red).
+    status signals: #1F6FD1 (정상/Blue) and #C93B3B (누수 의심/Red).
   */
 
   :root {
@@ -31,6 +38,7 @@
     --ok-soft: #E3F5ED;
     --alert: #C93B3B;
     --alert-soft: #FCE8E8;
+    --blue: #1F6FD1;
     --shadow: 0 8px 28px rgba(7, 49, 77, 0.08);
     --radius: 16px;
   }
@@ -51,6 +59,7 @@
       --ok-soft: #14362B;
       --alert: #F07373;
       --alert-soft: #3B1E23;
+      --blue: #6FAEF5;
       --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
     }
   }
@@ -190,7 +199,7 @@
     line-height: 1.65;
     color: #E3F1FA;
     margin: 0 0 24px;
-    max-width: 520px;
+    max-width: 540px;
   }
   .hero-actions {
     display: flex;
@@ -225,17 +234,6 @@
     border: 1px solid rgba(255, 255, 255, 0.34);
   }
   .btn-ghost:hover { background: rgba(255, 255, 255, 0.22); }
-  .btn-blue {
-    background: var(--brand);
-    color: #FFFFFF;
-  }
-  .btn-blue:hover { background: var(--brand-bright); }
-  .btn-outline {
-    background: var(--surface);
-    color: var(--ink);
-    border: 1px solid var(--line);
-  }
-  .btn-outline:hover { background: var(--surface-alt); }
 
   .hero-stats {
     display: grid;
@@ -306,7 +304,14 @@
     margin: 0;
     color: var(--ink-muted);
     font-size: 15px;
-    max-width: 640px;
+    max-width: 680px;
+  }
+  .sub-title {
+    font-size: 18px;
+    margin: 0 0 12px;
+    color: var(--ink);
+    font-weight: 800;
+    letter-spacing: -0.01em;
   }
 
   /* Architecture flow */
@@ -367,6 +372,17 @@
   @media (min-width: 760px) {
     .grid-2 { grid-template-columns: repeat(2, 1fr); }
   }
+  .grid-4 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  @media (min-width: 600px) {
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 980px) {
+    .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
   .card {
     background: var(--surface);
     border: 1px solid var(--line);
@@ -386,6 +402,13 @@
     font-size: 14.5px;
     color: var(--ink-muted);
   }
+  .check-list {
+    margin: 10px 0 0;
+    padding-left: 18px;
+    font-size: 13.5px;
+    color: var(--ink-muted);
+  }
+  .check-list li { margin-bottom: 5px; }
   .media-card {
     background: var(--surface);
     border: 1px solid var(--line);
@@ -407,6 +430,15 @@
   .media-card img {
     width: 100%;
     aspect-ratio: 16 / 10;
+    object-fit: cover;
+  }
+  .media-card img.contain {
+    aspect-ratio: 3 / 4;
+    object-fit: contain;
+    background: var(--surface-alt);
+  }
+  .media-card img.square {
+    aspect-ratio: 1 / 1;
     object-fit: cover;
   }
   .media-card .body {
@@ -447,8 +479,189 @@
   }
   .pill.ok { background: var(--ok-soft); color: var(--ok); }
   .pill.ok .pill-dot { background: var(--ok); }
+  .pill.blue { background: var(--brand-soft); color: var(--brand); }
+  .pill.blue .pill-dot { background: var(--blue); }
   .pill.alert { background: var(--alert-soft); color: var(--alert); }
   .pill.alert .pill-dot { background: var(--alert); }
+
+  /* Callout & tags */
+  .callout {
+    border-left: 4px solid var(--brand);
+    background: var(--brand-soft);
+    color: var(--ink);
+    padding: 12px 16px;
+    border-radius: 0 12px 12px 0;
+    font-size: 14.5px;
+    font-weight: 600;
+  }
+  .tag {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--brand-soft);
+    color: var(--brand);
+  }
+  .src-note {
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    margin-top: 10px;
+  }
+
+  /* Big stat band */
+  .stat-band {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  @media (min-width: 680px) {
+    .stat-band { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .stat-big {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
+  }
+  section.alt .stat-big { background: var(--bg); box-shadow: none; }
+  .stat-big .num {
+    font-family: "Do Hyeon", "Pretendard", sans-serif;
+    font-size: clamp(32px, 6vw, 44px);
+    line-height: 1.1;
+    color: var(--brand);
+  }
+  .stat-big .lbl {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-top: 4px;
+  }
+  .stat-big p {
+    margin: 8px 0 0;
+    font-size: 13.5px;
+    color: var(--ink-muted);
+  }
+
+  /* Cause chain */
+  .chain { display: grid; gap: 8px; }
+  .chain-step {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+  section.alt .chain-step { background: var(--bg); }
+  .chain-num {
+    flex: 0 0 auto;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--brand);
+    color: #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 800;
+  }
+  .chain-step h4 { margin: 1px 0 2px; font-size: 14.5px; color: var(--ink); }
+  .chain-step p { margin: 0; font-size: 13px; color: var(--ink-muted); }
+
+  /* Data tables */
+  .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table.data {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    min-width: 560px;
+  }
+  table.data caption {
+    caption-side: top;
+    text-align: left;
+    font-size: 13px;
+    color: var(--ink-muted);
+    padding: 0 0 8px;
+  }
+  table.data th, table.data td {
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: middle;
+  }
+  table.data thead th {
+    background: var(--surface-alt);
+    color: var(--ink);
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  table.data tbody th {
+    color: var(--ink);
+    font-weight: 700;
+    white-space: nowrap;
+    background: var(--surface-alt);
+  }
+  table.data td { color: var(--ink-muted); }
+  table.data tr:last-child th, table.data tr:last-child td { border-bottom: 0; }
+  table.data td.num, table.data th.num { text-align: right; white-space: nowrap; }
+  table.data tr.total th, table.data tr.total td {
+    background: var(--brand-soft);
+    color: var(--ink);
+    font-weight: 800;
+  }
+  table.compare td.hl, table.compare th.hl {
+    background: var(--brand-soft);
+    color: var(--ink);
+    font-weight: 700;
+  }
+  table.compare thead th.hl { background: var(--brand); color: #FFFFFF; }
+  @media (prefers-color-scheme: dark) {
+    table.compare thead th.hl { color: #062336; }
+  }
+
+  /* KPI mini stats */
+  .kpis {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .kpi {
+    background: var(--surface-alt);
+    border-radius: 12px;
+    padding: 12px 8px;
+    text-align: center;
+  }
+  .kpi .v { font-size: 20px; font-weight: 800; color: var(--brand); line-height: 1.2; }
+  .kpi .l { font-size: 12px; color: var(--ink-muted); margin-top: 2px; }
+
+  /* Expansion phases */
+  .phase-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  @media (min-width: 760px) {
+    .phase-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  .phase {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--brand);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    min-width: 0;
+  }
+  section.alt .phase { background: var(--bg); box-shadow: none; }
+  .phase h3 { margin: 8px 0 4px; font-size: 17px; }
+  .phase p { margin: 0; font-size: 13.5px; color: var(--ink-muted); }
+  .phase ul { margin: 8px 0 0; padding-left: 18px; font-size: 13.5px; color: var(--ink-muted); }
+  .phase li { margin-bottom: 4px; }
 
   /* Interactive Procedure Stepper */
   .step-tabs {
@@ -525,6 +738,7 @@
     max-height: 360px;
     object-fit: cover;
   }
+  .step-img-wrap img.contain { object-fit: contain; }
   .step-copy {
     padding: 24px;
     display: flex;
@@ -789,6 +1003,8 @@
     color: var(--ink-muted);
     margin-top: 8px;
   }
+  .mt-20 { margin-top: 20px; }
+  .mt-28 { margin-top: 28px; }
 </style>
 </head>
 <body>
@@ -805,11 +1021,15 @@
     </a>
     <nav class="nav-scroll" aria-label="섹션 이동">
       <a href="#overview">개요</a>
+      <a href="#why">필요성</a>
       <a href="#features">특징</a>
-      <a href="#hardware">구성장비</a>
-      <a href="#process">탐지절차</a>
-      <a href="#specs">성능사양</a>
+      <a href="#hardware">장비</a>
+      <a href="#process">절차</a>
+      <a href="#ai">AI기술</a>
+      <a href="#specs">사양</a>
+      <a href="#compare">차별성</a>
       <a href="#track">실적</a>
+      <a href="#effects">효과·확장</a>
       <a href="#certs">인증서</a>
       <a href="#contact">문의</a>
     </nav>
@@ -821,11 +1041,12 @@
   <section class="hero">
     <div class="container hero-grid">
       <div>
-        <div class="hero-eyebrow">상수도관 중앙 누수모니터링 시스템</div>
-        <h1>상시 누수진단시스템<br>오르토마트</h1>
+        <div class="hero-eyebrow">AI · IoT 기반 스마트 상시누수탐사 시스템</div>
+        <h1>AI 기반 스마트<br>상시누수탐사 시스템</h1>
         <p class="lead">
-          맨홀·제수변에 설치한 센서와 무선 통신망으로 24시간 상수도관을 감시하고,
-          독자적인 신호처리기술로 클라우드에서 누수 여부와 정확한 의심 위치까지 한 번에 확인합니다.
+          두리이노의 오르토마트는 AI와 IoT 기술을 접목하여 상수도 누수를 조기에 탐지하고,
+          도시 싱크홀 위험을 사전에 방지합니다. 누수 탐지부터 정확한 위치 확인, 담당자 알림까지
+          원스톱으로 운영합니다.
         </p>
         <div class="hero-actions">
           <a href="#contact" class="btn btn-primary">도입 · 상담 문의</a>
@@ -833,21 +1054,21 @@
         </div>
         <div class="hero-stats">
           <div class="stat">
+            <div class="stat-val">99%+</div>
+            <div class="stat-lbl">AI 누수 탐지 정확도</div>
+          </div>
+          <div class="stat">
+            <div class="stat-val">24시간</div>
+            <div class="stat-lbl">상시 모니터링</div>
+          </div>
+          <div class="stat">
             <div class="stat-val">IP 68</div>
-            <div class="stat-lbl">100% 방수 등급</div>
-          </div>
-          <div class="stat">
-            <div class="stat-val">500m</div>
-            <div class="stat-lbl">최대 유효거리</div>
-          </div>
-          <div class="stat">
-            <div class="stat-val">2016~25</div>
-            <div class="stat-lbl">지자체 납품·용역</div>
+            <div class="stat-lbl">100% 완전방수</div>
           </div>
         </div>
       </div>
       <div class="hero-card">
-        <img src="img/hardware.jpg" alt="오르토마트 누수탐지 장비 구성 (센서, 로거, 안테나)">
+        <img src="img/hardware.jpg" alt="오르토마트 누수탐지 장비 구성 (센서부, 로거부, 안테나부)">
         <div class="hero-card-cap">
           <span>센서부 · 로거부 · 안테나부 분리형 구성</span>
           <span class="badge-ip">무선 · 방수</span>
@@ -860,68 +1081,193 @@
   <section id="overview">
     <div class="container">
       <div class="sec-head">
-        <h2 class="sec-title">원스톱 상수도 누수관제 시스템</h2>
-        <p class="sec-desc">현장에 매번 출동하지 않아도 설치부터 데이터 수집, 누수 진단, 위치 산출까지 중앙 관제실에서 원스톱으로 운영합니다.</p>
+        <h2 class="sec-title">AI·IoT 융합 원스톱 누수관제 시스템</h2>
+        <p class="sec-desc">누수 탐지부터 위치 확인, 알림까지 모든 과정을 자동화해 인적 오류를 최소화하고 정확도를 극대화합니다.</p>
+      </div>
+      <div class="grid-4" style="margin-bottom: 20px;">
+        <div class="card">
+          <h3>AI 음향패턴 인식</h3>
+          <p>인공지능(AI) 기반 음향패턴 인식 시스템이 누수 소리를 정확히 포착하고 분석합니다.</p>
+        </div>
+        <div class="card">
+          <h3>IoT 센서 네트워크</h3>
+          <p>맨홀·제수변에 설치된 사물인터넷(IoT) 센서 네트워크가 24시간 데이터를 수집합니다.</p>
+        </div>
+        <div class="card">
+          <h3>클라우드 분석 플랫폼</h3>
+          <p>클라우드 기반 데이터 분석 플랫폼에서 수집된 관로 데이터를 실시간으로 분석합니다.</p>
+        </div>
+        <div class="card">
+          <h3>실시간 모니터링·알림</h3>
+          <p>누수 의심 징후를 감지하면 담당자에게 실시간으로 상황을 전달해 신속한 대응을 돕습니다.</p>
+        </div>
       </div>
       <div class="flow-strip">
         <div class="flow-node">
-          <span class="flow-num">01 · FIELD</span>
-          <h3>센서 · 로거 설치</h3>
-          <p>맨홀 내부 밸브에 자석식 센서를 밀착 부착하고 상단 벽에 방수 로거를 설치합니다.</p>
+          <span class="flow-num">01 · 현장</span>
+          <h3>누수탐지기</h3>
+          <p>센서부·로거부·안테나부가 상수도관음과 측정 데이터를 수집합니다.</p>
         </div>
         <div class="flow-node">
           <span class="flow-num">02 · 무선 네트워크</span>
-          <h3>24시간 무선 전송</h3>
-          <p>상시 전원이 없는 지하 매설 환경에서도 내장 배터리와 무선 통신망으로 데이터를 자동 전송합니다.</p>
+          <h3>안정적인 데이터 전송</h3>
+          <p>상시 전원이 없는 지하 매설 환경에서도 배터리를 내장한 무선 통신으로 데이터를 전송합니다.</p>
         </div>
         <div class="flow-node">
-          <span class="flow-num">03 · CLOUD</span>
-          <h3>중앙 관제 모니터링</h3>
-          <p>어디서나 클라우드 화면으로 관망 데이터와 누수음, 정상·의심 상태를 실시간 관찰합니다.</p>
+          <span class="flow-num">03 · 서버</span>
+          <h3>수집 데이터 저장</h3>
+          <p>전송된 측정 데이터와 도관음을 서버에 저장·관리합니다.</p>
         </div>
         <div class="flow-node">
-          <span class="flow-num">04 · LOCATION</span>
-          <h3>누수 의심 위치 산출</h3>
-          <p>두 지점의 신호 데이터와 도관 길이·재질을 결합해 누수 의심 지점을 직접 계산합니다.</p>
+          <span class="flow-num">04 · 중앙관제실</span>
+          <h3>데이터 분석 · 누수 감지</h3>
+          <p>클라우드 화면에서 관망 데이터와 누수음, 정상·의심 상태를 확인합니다.</p>
         </div>
       </div>
+      <div class="grid-3" style="margin-bottom: 16px;">
+        <div class="card">
+          <h3>누수 탐지</h3>
+          <p>AI 기반 음향센서가 누수 소리를 정확히 포착하고 분석합니다.</p>
+        </div>
+        <div class="card">
+          <h3>위치 확인</h3>
+          <p>정밀한 알고리즘으로 누수의 정확한 위치를 산출합니다.</p>
+        </div>
+        <div class="card">
+          <h3>자동 알림</h3>
+          <p>담당자에게 실시간으로 상황을 전달하여 신속한 대응이 가능합니다.</p>
+        </div>
+      </div>
+      <div class="callout">오르토마트는 원스톱 누수탐사 시스템으로, 24시간 상시 모니터링을 통해 누수를 조기에 발견하고 신속한 대응을 가능하게 합니다.</div>
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section id="why" class="alt">
+    <div class="container">
+      <div class="sec-head">
+        <h2 class="sec-title">상수도 누수, 더 이상 물 손실만의 문제가 아닙니다</h2>
+        <p class="sec-desc">누수는 단순한 물 손실을 넘어 지반 침식, 싱크홀 발생, 도시 안전사고로 직결되는 심각한 문제입니다.</p>
+      </div>
+      <div class="stat-band">
+        <div class="stat-big">
+          <div class="num">10%+</div>
+          <div class="lbl">전국 평균 상수도관 누수율</div>
+          <p>전국 평균 누수율이 10%를 상회하며, 일부 지역은 더 심각한 상황입니다.</p>
+        </div>
+        <div class="stat-big">
+          <div class="num">7,000억원</div>
+          <div class="lbl">연간 경제적 손실</div>
+          <p>누수로 인한 직접적인 수자원 낭비와 관련 복구 비용을 합산한 금액입니다.</p>
+        </div>
+      </div>
+
+      <div class="grid-2 mt-20" style="align-items: start;">
+        <div>
+          <h3 class="sub-title">도시 안전을 위협하는 상수도 누수</h3>
+          <div class="chain">
+            <div class="chain-step">
+              <span class="chain-num">1</span>
+              <div><h4>누수 발생</h4><p>상수도관의 미세 균열이나 파손으로 인해 물이 지속적으로 유출됩니다.</p></div>
+            </div>
+            <div class="chain-step">
+              <span class="chain-num">2</span>
+              <div><h4>토양 침식</h4><p>유출된 물이 주변 토양을 서서히 침식시키고, 지하 공간을 형성합니다.</p></div>
+            </div>
+            <div class="chain-step">
+              <span class="chain-num">3</span>
+              <div><h4>지반 약화</h4><p>침식이 계속되면서 도로와 건물을 지지하는 지반이 약화됩니다.</p></div>
+            </div>
+            <div class="chain-step">
+              <span class="chain-num">4</span>
+              <div><h4>싱크홀 발생</h4><p>약화된 지반이 갑자기 붕괴되어 도로 함몰이나 싱크홀이 발생합니다.</p></div>
+            </div>
+          </div>
+        </div>
+        <div class="media-card">
+          <button type="button" class="img-btn" data-zoom="img/sinkhole-concept.jpg" data-title="누수로 인한 지반 침식·싱크홀 발생 개념도">
+            <img src="img/sinkhole-concept.jpg" alt="상수도관 누수로 도로 지반이 침식되어 싱크홀이 발생하는 모습을 나타낸 개념도" class="square">
+          </button>
+          <div class="body">
+            <h4>상수도관 누수로부터 시작되는 싱크홀</h4>
+            <p>지속적인 누수는 토양을 침식시키고 지반을 약화시켜 결국 지표면이 무너지는 대형 사고로 이어집니다. 오르토마트 시스템은 이러한 위험을 사전에 감지하고 예방합니다.</p>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="sub-title mt-28">기존 누수탐사 방식의 한계</h3>
+      <div class="grid-4">
+        <div class="card">
+          <h3>인력·장비 의존성</h3>
+          <p>전문 인력과 장비에 의존하는 방식으로, 상시 모니터링이 불가능하고 비효율적입니다.</p>
+        </div>
+        <div class="card">
+          <h3>현장 방문 필수</h3>
+          <p>누수 의심 지역마다 현장 방문이 필요하여 시간과 비용이 과도하게 소모됩니다.</p>
+        </div>
+        <div class="card">
+          <h3>정확도 문제</h3>
+          <p>주변 소음, 환경적 요인에 영향을 받아 정확한 누수 위치 파악에 한계가 있습니다.</p>
+        </div>
+        <div class="card">
+          <h3>사후 대응 중심</h3>
+          <p>이미 발생한 누수에 대응하는 방식으로, 예방적 관리가 어렵습니다.</p>
+        </div>
+      </div>
+      <div class="callout mt-20">기존 방식은 도로 굴착, 교통 통제, 소음 발생 등 시민 생활에도 불편을 초래합니다.</div>
     </div>
   </section>
 
   <!-- FEATURES -->
-  <section id="features" class="alt">
+  <section id="features">
     <div class="container">
       <div class="sec-head">
         <h2 class="sec-title">오르토마트의 3가지 핵심 특징</h2>
-        <p class="sec-desc">지하 상수관로 환경에 최적화된 통신 구조와 신호 분석 소프트웨어로 현장 방문 횟수와 진단 시간을 크게 줄입니다.</p>
+        <p class="sec-desc">상시 전원을 사용할 수 없는 지하 상수관로 환경에서도 중앙 관제가 가능하도록 설계된 통신 구조와 신호 분석 기술입니다.</p>
       </div>
       <div class="grid-3" style="margin-bottom: 20px;">
         <div class="card">
-          <h3>무선 통신 원스톱 중앙관제</h3>
-          <p>배터리 내장 + 무선 통신 구조로 기구물이 간편하고 시공성이 뛰어납니다. 고정설치와 이동설치가 모두 쉬워 현장이 아닌 관제실에서 즉시 진단할 수 있습니다.</p>
+          <h3>① 무선 통신 기반 원스톱 중앙관제</h3>
+          <p>지하 매설물의 상시 관리를 위해서는 통신망을 이용한 중앙관제 시스템이 필요하지만, 상수관로는 상시 전원을 사용할 수 있는 환경이 아닙니다. 오르토마트는 배터리를 내장하여 무선 통신을 이용합니다.</p>
+          <ul class="check-list">
+            <li>기구물의 구조가 간편해지고 시공성이 우수함</li>
+            <li>고정 설치 및 이동 설치가 용이함</li>
+            <li>설치 후 누수 의심 지역에 대한 진단을 현장이 아닌 관제실에서 바로 실시</li>
+            <li>설치부터 진단까지 걸리는 시간을 대폭 단축</li>
+          </ul>
         </div>
         <div class="card">
-          <h3>신호결합 누수위치 적출</h3>
-          <p>두 지점에서 수집된 신호 데이터, 도관 길이, 관종·재질 정보를 분리·분석하는 독자 신호처리기술로 누수 의심 지점을 정밀하게 계산합니다.</p>
+          <h3>② 신호결합을 통한 누수 위치 적출</h3>
+          <p>두 지점에서 수집된 신호 데이터, 도관 길이, 도관 재질 등의 기본 계산 자료를 독자적인 신호처리 기술로 분리·분석하여 정확한 누수 지점을 계산합니다.</p>
+          <ul class="check-list">
+            <li>데이터 수집 및 전송: 독자 신호처리 데이터와 관로에서 채집된 데이터를 서버로 전송</li>
+            <li>위치 계산 데이터: 두 지점의 신호 데이터, 도관 길이, 도관 재질</li>
+            <li>불필요한 도로 굴착을 최소화하고 신속한 누수 복구 지원</li>
+          </ul>
         </div>
         <div class="card">
-          <h3>클라우드 기반 소프트웨어</h3>
-          <p>현장 출동 전에 의심 구간을 지속적으로 관찰할 수 있습니다. 녹색(정상)·적색(의심) 표시와 누수음 청취로 직관적인 판단을 돕습니다.</p>
+          <h3>③ 클라우드 기반 소프트웨어</h3>
+          <p>누수 의심 지역을 색상 코드로 쉽게 식별하며, 현장 확인 전에 누수 의심 여부를 지속적으로 관찰할 수 있는 직관적인 대시보드입니다.</p>
+          <ul class="check-list">
+            <li>실시간 모니터링: 24시간 누수 데이터를 수집하고 분석하여 즉각적인 대응</li>
+            <li>접근성 향상: 클라우드 기반으로 PC, 태블릿, 스마트폰에서 언제 어디서나 접속</li>
+            <li>데이터 기반 의사결정: 누적 데이터를 활용한 관로 유지보수 계획 수립</li>
+          </ul>
           <div class="pill-row">
-            <span class="pill ok"><span class="pill-dot"></span>Green 누수 없음</span>
-            <span class="pill alert"><span class="pill-dot"></span>Red 누수 가능성</span>
+            <span class="pill blue"><span class="pill-dot"></span>Blue 정상 구간</span>
+            <span class="pill alert"><span class="pill-dot"></span>Red 누수 의심</span>
           </div>
         </div>
       </div>
 
       <div class="grid-2">
         <div class="media-card">
-          <button type="button" class="img-btn" data-zoom="img/cloud-map.png" data-title="클라우드 관망 상태 모니터링 (Green / Red)">
-            <img src="img/cloud-map.png" alt="클라우드 지도 위 녹색 정상 마커와 적색 누수 의심 마커">
+          <button type="button" class="img-btn" data-zoom="img/cloud-map.jpg" data-title="클라우드 관망 상태 대시보드 (Blue 정상 / Red 누수 의심)">
+            <img src="img/cloud-map.jpg" alt="클라우드 지도 위에 정상(파란색)과 누수 의심(빨간색) 상태 마커가 표시된 관망 모니터링 화면" class="contain">
           </button>
           <div class="body">
-            <h4>관망 상태 지도 모니터링</h4>
-            <p>전체 설치 지점의 누수 가능성을 색상 마커로 한눈에 파악합니다.</p>
+            <h4>관망 상태 대시보드</h4>
+            <p>설치 지점의 정상(Blue)·누수 의심(Red) 상태를 지도 위에서 한눈에 파악합니다. 경보 발생 시 담당자에게 자동 알림이 전송됩니다.</p>
           </div>
         </div>
         <div class="media-card">
@@ -930,7 +1276,7 @@
           </button>
           <div class="body">
             <h4>누수 위치 상관 분석</h4>
-            <p>두 지점(A·B)의 신호 데이터와 배관 정보를 입력해 거리별 누수 지점을 산출합니다.</p>
+            <p>두 지점(A·B)의 신호 데이터와 도관 길이·재질 정보를 입력해 누수 의심 지점을 산출합니다.</p>
           </div>
         </div>
       </div>
@@ -939,38 +1285,39 @@
   </section>
 
   <!-- HARDWARE -->
-  <section id="hardware">
+  <section id="hardware" class="alt">
     <div class="container">
       <div class="sec-head">
-        <h2 class="sec-title">구성 장비 및 현장 설치</h2>
-        <p class="sec-desc">다양한 맨홀 높이와 협소한 제수변 환경을 고려해 센서부·로거부·안테나부를 분리 구성했습니다.</p>
+        <h2 class="sec-title">구성 장비 및 설치 방법</h2>
+        <p class="sec-desc">누수탐지기는 센서부, 로거부, 안테나부의 세 부분으로 구성됩니다. 다양한 맨홀의 높이 등을 고려해 시공성이 용이하도록 부분별로 장비를 구성했습니다.</p>
       </div>
       <div class="grid-3" style="margin-bottom: 20px;">
         <div class="card">
           <h3>센서부 (자석 부착)</h3>
-          <p>맨홀 내부 밸브에 밀착 부착할 수 있도록 자석식 Piezzo 센서를 적용했습니다.</p>
+          <p>맨홀 내부 밸브에 밀착하여 부착할 수 있도록 자석으로 설계되어 있으며, 누수음을 감지합니다.</p>
         </div>
         <div class="card">
           <h3>로거부 (100% 방수)</h3>
-          <p>IP 68 방수 등급으로 침수 환경에서도 수집 데이터를 필터링·가공하여 안정적으로 보관합니다.</p>
+          <p>수집된 데이터를 필터링하고 가공하여 보관하며, 100% 방수 기능을 갖추고 있습니다.</p>
         </div>
         <div class="card">
           <h3>안테나부 (무선 전송)</h3>
-          <p>정제된 관로 데이터와 도관음을 중앙 서버로 전송하며 국립전파연구원 적합인증을 받았습니다.</p>
+          <p>정제된 데이터를 무선 통신망을 통해 중앙 서버로 전송하는 역할을 담당합니다. 국립전파연구원 적합인증을 받았습니다.</p>
         </div>
       </div>
+      <div class="callout" style="margin-bottom: 20px;">각 구성요소는 모듈식으로 설계되어 설치와 유지보수가 용이하며, 기존 상수도 인프라에 최소한의 변경으로 적용할 수 있습니다.</div>
       <div class="grid-3">
         <div class="media-card">
-          <button type="button" class="img-btn" data-zoom="img/install-manhole.png" data-title="일반 맨홀 설치 사례">
-            <img src="img/install-manhole.png" alt="일반 맨홀 내부 밸브에 센서와 상단 로거를 설치한 모습">
+          <button type="button" class="img-btn" data-zoom="img/install-manhole.jpg" data-title="일반 맨홀 설치 사례">
+            <img src="img/install-manhole.jpg" alt="일반 맨홀 내부 밸브에 센서와 상단 로거를 설치한 모습">
           </button>
           <div class="body">
             <h4>일반 맨홀 설치</h4>
-            <p>밸브에 센서, 상단 벽면에 로거 부착</p>
+            <p>밸브에 센서, 상단 벽면에 로거부·안테나부 부착</p>
           </div>
         </div>
         <div class="media-card">
-          <button type="button" class="img-btn" data-zoom="img/install-manhole2.jpg" data-title="밸브실 현장 설치 모습">
+          <button type="button" class="img-btn" data-zoom="img/install-manhole2.jpg" data-title="맨홀 내부 밸브 설치 모습">
             <img src="img/install-manhole2.jpg" alt="맨홀 내부 제수변 밸브 위 센서 장착 모습">
           </button>
           <div class="body">
@@ -979,8 +1326,8 @@
           </div>
         </div>
         <div class="media-card">
-          <button type="button" class="img-btn" data-zoom="img/install-valve.png" data-title="소형 제수변 설치 사례">
-            <img src="img/install-valve.png" alt="소형 제수변 내부에 센서와 안테나를 설치한 모습">
+          <button type="button" class="img-btn" data-zoom="img/install-valve.jpg" data-title="소형 제수변 설치 사례">
+            <img src="img/install-valve.jpg" alt="소형 제수변 내부에 센서와 안테나를 설치한 모습">
           </button>
           <div class="body">
             <h4>소형 제수변 설치</h4>
@@ -993,7 +1340,7 @@
   </section>
 
   <!-- PROCESS STEPPER -->
-  <section id="process" class="alt">
+  <section id="process">
     <div class="container">
       <div class="sec-head">
         <h2 class="sec-title">누수탐지 절차</h2>
@@ -1015,16 +1362,70 @@
       </div>
       <div class="step-panel" id="stepPanel">
         <div class="step-img-wrap" id="stepImgWrap" role="button" tabindex="0" aria-label="이미지 크게 보기">
-          <img id="stepImg" src="img/install-manhole.png" alt="기기 설치 단계 이미지">
+          <img id="stepImg" src="img/install-manhole.jpg" alt="기기 설치 단계 이미지">
         </div>
         <div class="step-copy">
           <h3 id="stepTitle">1단계 · 기기 설치</h3>
           <ul id="stepList">
-            <li>관망도를 분석해 설치 지점을 선정한 뒤 설치합니다.</li>
-            <li>센서부는 맨홀 내 밸브 위치에 밀착 부착합니다.</li>
-            <li>로거부는 맨홀 상단 벽에 부착해 통신·방수 안정성을 확보합니다.</li>
+            <li>관망도 분석: 설치 위치를 선정하기 위해 기존 상수도 관망도를 분석합니다.</li>
+            <li>센서부 부착: 맨홀 내 밸브 위치에 자석식 센서를 부착합니다.</li>
+            <li>로거부 설치: 맨홀 상단 벽에 로거부를 안전하게 부착합니다.</li>
+            <li>안테나 설치: 무선 통신이 가능하도록 안테나를 최적 위치에 설치합니다.</li>
           </ul>
-          <div class="step-note" id="stepNote">일반 맨홀과 소형 제수변 모두 설치 가능</div>
+          <div class="step-note" id="stepNote">맨홀당 단 5분 설치 · 기존 방식 대비 80% 이상 시간 단축</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI TECHNOLOGY -->
+  <section id="ai" class="alt">
+    <div class="container">
+      <div class="sec-head">
+        <h2 class="sec-title">AI 기반 정밀 누수 분석 기술</h2>
+        <p class="sec-desc">오르토마트의 핵심 경쟁력은 특허 등록된 AI 기반 음향 패턴 인식 기술입니다. 다양한 환경에서 발생하는 누수 소리를 정확히 식별하여 오탐지율을 최소화합니다.</p>
+      </div>
+      <div class="grid-2" style="align-items: start; margin-bottom: 16px;">
+        <div class="spec-wrap table-scroll">
+          <table class="data">
+            <caption>누수 유형별 주파수 특성 및 탐지 정확도</caption>
+            <thead>
+              <tr><th>누수 유형</th><th>주파수 특성</th><th class="num">탐지 정확도</th></tr>
+            </thead>
+            <tbody>
+              <tr><th>미세 균열</th><td>1,500~2,000Hz 대역 우세</td><td class="num">95%</td></tr>
+              <tr><th>중간 누수</th><td>800~1,500Hz 대역 우세</td><td class="num">98%</td></tr>
+              <tr><th>대형 누수</th><td>500~800Hz 대역 우세</td><td class="num">99%</td></tr>
+              <tr><th>관 파열</th><td>전 대역 급격한 변화</td><td class="num">99.5%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="media-card">
+          <button type="button" class="img-btn" data-zoom="img/cloud-eval.jpg" data-title="신호 결합을 통한 누수 위치 평가 그래프">
+            <img src="img/cloud-eval.jpg" alt="두 지점 신호의 상관 분석으로 누수 위치를 평가하는 그래프 화면" class="square">
+          </button>
+          <div class="body">
+            <h4>음향 스펙트럼 분석</h4>
+            <p>상수도관의 누수는 특정 주파수 대역(500Hz~2,000Hz)에서 특징적인 패턴을 보입니다. 오르토마트는 이러한 주파수 패턴을 실시간으로 분석하여 누수 여부와 심각도를 판단합니다.</p>
+          </div>
+        </div>
+      </div>
+      <div class="grid-4">
+        <div class="card">
+          <h3>음향 스펙트럼 분석</h3>
+          <p>500Hz~2,000Hz 대역의 특징적인 누수음 패턴을 실시간 분석해 누수 여부와 심각도를 판단합니다.</p>
+        </div>
+        <div class="card">
+          <h3>자가학습 시스템</h3>
+          <p>현장에서 수집되는 데이터를 지속적으로 학습하여 시간이 지날수록 정확도가 향상되는 자가학습 메커니즘을 탑재했습니다.</p>
+        </div>
+        <div class="card">
+          <h3>딥러닝 알고리즘</h3>
+          <p>10만 건 이상의 실제 누수 데이터를 학습한 CNN(Convolutional Neural Network) 기반 알고리즘으로, 누수음과 주변 소음을 99.5% 정확도로 구분합니다.</p>
+        </div>
+        <div class="card">
+          <h3>다중 센서 상관분석</h3>
+          <p>인접한 여러 센서의 데이터를 종합적으로 분석하여 누수 위치를 1m 이내의 정밀도로 특정하는 삼각측량 기술을 적용합니다.</p>
         </div>
       </div>
     </div>
@@ -1040,23 +1441,24 @@
       <div class="spec-wrap">
         <table class="specs">
           <tbody>
-            <tr><th>방수 기능</th><td>IP 68</td></tr>
+            <tr><th>방수 기능</th><td>IP 68 (완전 방수)</td></tr>
             <tr><th>밸브 설치 가능 여부</th><td>가능 (Yes)</td></tr>
-            <tr><th>유효 거리</th><td>최대 500m (up to 500m)</td></tr>
-            <tr><th>센서 기술</th><td>Piezzo (압전 센서)</td></tr>
             <tr><th>센서 부착 방식</th><td>자석식 (Magnetic)</td></tr>
-            <tr><th>통신 방식</th><td>무선 (전파인증 / 국립전파연구원)</td></tr>
-            <tr><th>데이터 · 누수음 전송</th><td>가능 (누수 위치 산출 기능 포함)</td></tr>
+            <tr><th>유효 거리</th><td>최대 500m</td></tr>
+            <tr><th>센서 기술</th><td>Piezzo (압전 센서)</td></tr>
+            <tr><th>통신 방식</th><td>무선 통신 (전파 인증 / 국립전파연구원)</td></tr>
+            <tr><th>데이터 및 누수음 전송</th><td>가능</td></tr>
+            <tr><th>누수 위치 산출 기능</th><td>가능</td></tr>
             <tr>
-              <th>지원 상수도관 종류</th>
+              <th>지원 관종 및 관경</th>
               <td>
                 <ul class="pipe-list">
                   <li><span>강관 · 시멘트관 · 스테인레스관</span><span class="size">관경 제한 없음</span></li>
                   <li><span>주철관</span><span class="size">600mm 이하</span></li>
                   <li><span>덕타일주철관 · 납관</span><span class="size">500mm 이하</span></li>
+                  <li><span>동관</span><span class="size">120mm 이하</span></li>
                   <li><span>PVC관</span><span class="size">400mm 이하</span></li>
                   <li><span>PE (폴리에틸렌)관</span><span class="size">200mm 이하</span></li>
-                  <li><span>동관</span><span class="size">120mm 이하</span></li>
                 </ul>
               </td>
             </tr>
@@ -1066,12 +1468,43 @@
     </div>
   </section>
 
+  <!-- DIFFERENTIATION -->
+  <section id="compare" class="alt">
+    <div class="container">
+      <div class="sec-head">
+        <h2 class="sec-title">기술적 차별성</h2>
+        <p class="sec-desc">정확도, 신속성, 경제성 모든 면에서 기존 누수탐사 방식과 일반 IoT 솔루션을 압도하는 성능을 제공합니다.</p>
+      </div>
+      <div class="spec-wrap table-scroll">
+        <table class="data compare">
+          <thead>
+            <tr>
+              <th>항목</th>
+              <th>기존 누수탐사 방식</th>
+              <th>일반 IoT 솔루션</th>
+              <th class="hl">두리이노 오르토마트-무선</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th>정확도</th><td>60~70%</td><td>85~90%</td><td class="hl">99%+</td></tr>
+            <tr><th>탐지 시간</th><td>5~7일</td><td>2~3일</td><td class="hl">실시간 (24시간 이내)</td></tr>
+            <tr><th>초기 투자비</th><td>낮음</td><td>중간</td><td class="hl">중간~높음</td></tr>
+            <tr><th>장기 운영비</th><td>매우 높음</td><td>중간</td><td class="hl">매우 낮음</td></tr>
+            <tr><th>AI 자가학습</th><td>없음</td><td>부분 지원</td><td class="hl">완전 지원</td></tr>
+            <tr><th>통합 플랫폼</th><td>없음</td><td>일부 호환</td><td class="hl">완전 호환</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="src-note">표를 좌우로 밀어 전체 항목을 보실 수 있습니다.</p>
+    </div>
+  </section>
+
   <!-- TRACK RECORD -->
-  <section id="track" class="alt">
+  <section id="track">
     <div class="container">
       <div class="sec-head">
         <h2 class="sec-title">주요 납품 · 용역 실적</h2>
-        <p class="sec-desc">서울시 상수도본부 기술심의 합격을 시작으로 공공기관과 지속적인 계약을 이어오고 있습니다.</p>
+        <p class="sec-desc">서울시 상수도본부 기술심의 합격을 시작으로 공공기관과 지속적인 계약과 운영 성과를 이어오고 있습니다.</p>
       </div>
       <ul class="timeline">
         <li><span class="tl-year">2016</span><span class="tl-text">서울시 상수도본부 기술심의 합격</span></li>
@@ -1081,6 +1514,215 @@
         <li><span class="tl-year">2020</span><span class="tl-text">서울시 상수도본부 남부수도사업소 · 서울시 성동구청 용역계약</span></li>
         <li><span class="tl-year">2021~2025</span><span class="tl-text">서울시 성동구청 용역계약 (5년 연속)</span></li>
       </ul>
+
+      <h3 class="sub-title mt-28">운영 성과</h3>
+      <div class="grid-2">
+        <div class="card">
+          <span class="tag">2022 · 서울시 성동구</span>
+          <h3 style="margin-top: 10px;">성동구 지하공간 누수진단시스템</h3>
+          <div class="kpis">
+            <div class="kpi"><div class="v">180</div><div class="l">설치 지점</div></div>
+            <div class="kpi"><div class="v">8건</div><div class="l">누수 탐지·복구</div></div>
+            <div class="kpi"><div class="v">100%</div><div class="l">탐지 정확도</div></div>
+          </div>
+          <p>성동구 전역 6개 구역에 총 180개의 누수진단시스템을 설치하여, 2022년 한 해 동안 총 8건의 누수를 조기에 발견하고 100% 복구했습니다. 누수 혐의가 있는 모든 지점에서 실제 누수를 확인했으며, 잠재적인 대형 누수 사고와 싱크홀 발생을 예방하고 수자원 낭비를 최소화했습니다.</p>
+        </div>
+        <div class="card">
+          <span class="tag">2020.02.27 ~ 12.26 · 남부수도사업소</span>
+          <h3 style="margin-top: 10px;">상시누수진단시스템 설치 및 성과</h3>
+          <div class="kpis">
+            <div class="kpi"><div class="v">2,400</div><div class="l">설치 개수</div></div>
+            <div class="kpi"><div class="v">31건</div><div class="l">누수 건수</div></div>
+            <div class="kpi"><div class="v">1,617톤</div><div class="l">수자원 절약</div></div>
+          </div>
+          <p>남부수도사업소 관내 7개 중블록(금천3, 독산1, 낙성대1, 낙성대가4, 낙성대2, 대방7, 상도1)을 6회 설치하여 운용했습니다. 총 2,400개의 상시누수진단시스템을 설치하여 누수 감지 및 복구를 통해 총 1,617톤의 수자원을 절약했습니다.</p>
+        </div>
+      </div>
+
+      <div class="spec-wrap table-scroll mt-20">
+        <table class="data">
+          <caption>중블록별 설치 내역 및 누수 분석 결과 (2020년)</caption>
+          <thead>
+            <tr>
+              <th>중블록명</th>
+              <th>설치 기간</th>
+              <th class="num">설치 개수</th>
+              <th class="num">누수 혐의 분석</th>
+              <th class="num">누수 건수</th>
+              <th class="num">방지량(톤)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th>금천3(독산1)</th><td>2월 21일 ~ 4월 9일</td><td class="num">400개</td><td class="num">31건</td><td class="num">5건</td><td class="num">153톤</td></tr>
+            <tr><th>낙성대1</th><td>4월 10일 ~ 6월 6일</td><td class="num">400개</td><td class="num">31건</td><td class="num">4건</td><td class="num">192톤</td></tr>
+            <tr><th>낙성대가4</th><td>6월 7일 ~ 8월 4일</td><td class="num">400개</td><td class="num">41건</td><td class="num">4건</td><td class="num">126톤</td></tr>
+            <tr><th>낙성대2</th><td>8월 5일 ~ 9월 20일</td><td class="num">400개</td><td class="num">24건</td><td class="num">7건</td><td class="num">969톤</td></tr>
+            <tr><th>대방7</th><td>9월 21일 ~ 11월 3일</td><td class="num">400개</td><td class="num">30건</td><td class="num">4건</td><td class="num">56톤</td></tr>
+            <tr><th>상도1</th><td>11월 4일 ~ 12월 26일</td><td class="num">400개</td><td class="num">46건</td><td class="num">7건 (복구 진행 중 2)</td><td class="num">121톤</td></tr>
+            <tr class="total"><th>총계</th><td>2월 21일 ~ 12월 26일</td><td class="num">2,400개</td><td class="num">203건</td><td class="num">31건</td><td class="num">1,617톤</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="src-note">누수 외 분석 결과: 연계누수 21건 · 밸브소음 68건 · 누수징후 없음 84건</p>
+
+      <div class="grid-2 mt-20">
+        <div class="media-card">
+          <button type="button" class="img-btn" data-zoom="img/map-jungblock.jpg" data-title="남부수도사업소 관내 중블록 설치 구역">
+            <img src="img/map-jungblock.jpg" alt="남부수도사업소 관내 중블록 설치 구역을 표시한 지도">
+          </button>
+          <div class="body">
+            <h4>남부수도사업소 중블록 설치 구역</h4>
+            <p>관내 7개 중블록에 6회에 걸쳐 총 2,400개의 상시누수진단시스템을 설치·운영했습니다.</p>
+          </div>
+        </div>
+        <div class="media-card">
+          <button type="button" class="img-btn" data-zoom="img/install-repair.jpg" data-title="누수 복구 현장">
+            <img src="img/install-repair.jpg" alt="누수 복구를 위해 보도 블록을 열고 맨홀 주변을 정비하는 현장 모습">
+          </button>
+          <div class="body">
+            <h4>누수 발견 · 복구 현장</h4>
+            <p>조기에 발견한 누수를 신속히 복구하여 대규모 누수 사고와 수자원 손실을 줄였습니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EFFECTS & EXPANSION -->
+  <section id="effects" class="alt">
+    <div class="container">
+      <div class="sec-head">
+        <h2 class="sec-title">도입 기대효과</h2>
+        <p class="sec-desc">경제적·사회적·환경적 효과를 동시에 실현하며, 지자체의 ESG 정책 추진에 기여합니다.</p>
+      </div>
+      <div class="grid-4">
+        <div class="card">
+          <h3>누수 조기 발견</h3>
+          <p>미세 누수도 신속하게 탐지하여 대규모 누수로 발전하기 전에 조치합니다.</p>
+        </div>
+        <div class="card">
+          <h3>수자원 보존</h3>
+          <p>소중한 수자원 낭비를 방지하고 물 부족 문제 해결에 기여합니다.</p>
+        </div>
+        <div class="card">
+          <h3>도시 안전 확보</h3>
+          <p>싱크홀 예방을 통한 시민 안전 보장 및 도시 인프라를 보호합니다.</p>
+        </div>
+        <div class="card">
+          <h3>예산 효율화</h3>
+          <p>예방적 관리를 통한 대규모 복구 비용 절감 및 예산 효율성을 증대합니다.</p>
+        </div>
+      </div>
+      <div class="callout mt-20">
+        경제적 효과 — 연간 누수로 약 7,000억 원의 경제적 손실이 발생하고 있으며, 예방적 관리로 이를 줄일 수 있습니다.
+      </div>
+
+      <h3 class="sub-title mt-28">사회 · 환경 효과</h3>
+      <div class="grid-3">
+        <div class="card">
+          <h3>도시 안전 향상</h3>
+          <p>도로 함몰과 싱크홀 예방을 통해 시민의 생명과 재산을 보호하고, 도시 인프라의 안전성을 높입니다.</p>
+        </div>
+        <div class="card">
+          <h3>수자원 보존</h3>
+          <p>누수로 인한 수자원 손실을 최소화하여 물 부족 문제 해결에 기여하고, 수자원의 지속가능한 관리를 실현합니다.</p>
+        </div>
+        <div class="card">
+          <h3>탄소 배출 감소</h3>
+          <p>수처리 및 배수 과정에서 소모되는 에너지를 절약하여 간접적인 탄소 배출량 감소에 기여합니다.</p>
+        </div>
+      </div>
+      <div class="callout mt-20">두리이노 시스템은 도시 안전과 환경 보호라는 사회적 가치를 동시에 실현하며, 지자체의 ESG 정책 추진에 기여합니다.</div>
+
+      <h3 class="sub-title mt-28">확장성</h3>
+      <div class="phase-list">
+        <div class="phase">
+          <span class="tag">단기</span>
+          <h3>서울 확대</h3>
+          <p>성동구 등 성공 사례 기반으로 25개 자치구에 적용</p>
+          <ul>
+            <li>성동구 · 강동구 · 강서구 · 양천구 · 종로구 성공 사례 기반</li>
+            <li>서울시 25개 자치구 확대</li>
+            <li>노후 관로 우선 적용</li>
+          </ul>
+        </div>
+        <div class="phase">
+          <span class="tag">중기</span>
+          <h3>전국 주요 도시</h3>
+          <p>6대 광역시 · 인구 50만 이상 중심 도시</p>
+          <ul>
+            <li>6대 광역시 확장</li>
+            <li>인구 50만 이상 도시</li>
+            <li>누수 취약 지역 중심</li>
+          </ul>
+        </div>
+        <div class="phase">
+          <span class="tag">장기</span>
+          <h3>전국 통합 플랫폼</h3>
+          <p>스마트시티 · 재난관리 통합 플랫폼 연계</p>
+          <ul>
+            <li>국가 스마트시티 연계</li>
+            <li>재난관리 시스템 통합</li>
+            <li>디지털 트윈 연동</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 class="sub-title mt-28">정부 정책 부합성</h3>
+      <div class="grid-3">
+        <div class="card">
+          <h3>스마트시티 국가정책 연계</h3>
+          <p>정부의 스마트시티 추진 정책에 부합하는 솔루션으로, 도시 인프라의 지능화와 효율화를 지원합니다.</p>
+          <ul class="check-list">
+            <li>디지털 뉴딜 정책의 스마트 인프라 구축 방향과 일치</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>지방재정 부담 경감</h3>
+          <p>지방자치단체의 누수 관리 및 긴급 복구 비용 절감을 통해 지방재정 건전성 향상에 기여합니다.</p>
+          <ul class="check-list">
+            <li>예방적 관리를 통한 대규모 복구 비용 절감</li>
+            <li>인력 운영 효율화로 인건비 절감</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>녹색성장 · ESG 부합</h3>
+          <p>수자원 보존과 에너지 절약을 통해 환경친화적인 도시 관리를 지원하며, ESG 경영 트렌드에 부합합니다.</p>
+          <ul class="check-list">
+            <li>수자원 손실 최소화로 환경 지속가능성 증진</li>
+            <li>도시 안전 확보를 통한 사회적 책임 이행</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 class="sub-title mt-28">글로벌 확장 가능성</h3>
+      <div class="grid-3">
+        <div class="card">
+          <h3>동남아시아</h3>
+          <ul class="check-list">
+            <li>노후 상수도 인프라</li>
+            <li>급속한 도시화</li>
+            <li>물 부족 문제 심각</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>중동 지역</h3>
+          <ul class="check-list">
+            <li>물 자원의 희소성</li>
+            <li>고가의 담수화 비용</li>
+            <li>스마트시티 투자 활발</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>개발도상국</h3>
+          <ul class="check-list">
+            <li>상수도 누수율 30%+</li>
+            <li>국제기구 지원 가능</li>
+            <li>K-water 해외사업 연계</li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout mt-20">국내 검증된 성과를 기반으로 해외 시장 진출을 통한 수출 산업화 가능성이 매우 높습니다.</div>
     </div>
   </section>
 
@@ -1099,8 +1741,8 @@
             <span>국립전파연구원</span>
           </div>
         </button>
-        <button type="button" class="cert-btn" data-zoom="img/cert-sw.png" data-title="프로그램등록증 (한국저작권위원회)">
-          <img src="img/cert-sw.png" alt="프로그램등록증">
+        <button type="button" class="cert-btn" data-zoom="img/cert-sw.jpg" data-title="프로그램등록증 (한국저작권위원회)">
+          <img src="img/cert-sw.jpg" alt="프로그램등록증">
           <div class="cert-cap">
             <strong>프로그램등록증</strong>
             <span>한국저작권위원회</span>
@@ -1130,12 +1772,13 @@
       <div class="contact-box">
         <div>
           <h2>도입 및 기술 문의</h2>
-          <p style="margin:0; color:#CBE4F5; font-size:15px;">상수도 누수진단시스템 오르토마트 도입, 시연, 용역 상담이 필요하시면 언제든 연락해 주세요.</p>
+          <p style="margin:0; color:#CBE4F5; font-size:15px;">상시누수탐사 시스템 오르토마트 도입, 시연, 용역 상담이 필요하시면 언제든 연락해 주세요. 상수도 누수의 조기 감지로 수자원을 보호하고 도시 안전을 지키는 믿을 수 있는 파트너입니다.</p>
           <div class="contact-info">
             <div><strong>상호</strong>(주)두리이노</div>
             <div><strong>주소</strong>서울 성동구 왕십리로 137, 116동 2121호</div>
-            <div><strong>전화</strong>02-839-0030</div>
+            <div><strong>전화</strong>02-839-0030 (영업 문의 · 24시간 기술지원 핫라인)</div>
             <div><strong>이메일</strong>drino@drino.co.kr</div>
+            <div><strong>홈페이지</strong>www.drino.co.kr</div>
           </div>
         </div>
         <div class="contact-btns">
@@ -1149,7 +1792,7 @@
 
 <footer>
   <div class="container">
-    Copyright (주)두리이노. All rights reserved.
+    Copyright (주)두리이노. All rights reserved. · www.drino.co.kr
   </div>
 </footer>
 
@@ -1166,51 +1809,72 @@
   </div>
 </div>
 
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "(주)두리이노",
+  "url": "https://drino.co.kr/",
+  "telephone": "02-839-0030",
+  "email": "drino@drino.co.kr",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "왕십리로 137, 116동 2121호",
+    "addressLocality": "성동구",
+    "addressRegion": "서울특별시",
+    "addressCountry": "KR"
+  }
+}
+</script>
+
 <script>
   const steps = [
     {
       title: "1단계 · 기기 설치",
-      img: "img/install-manhole.png",
+      img: "img/install-manhole.jpg",
       alt: "일반 맨홀 내부 밸브에 센서와 상단 로거 설치",
       list: [
-        "관망도를 분석해 설치 지점을 선정한 뒤 설치합니다.",
-        "센서부는 맨홀 내 밸브 위치에 자석으로 밀착 부착합니다.",
-        "로거부는 맨홀 상단 벽에 부착해 안정적인 통신을 확보합니다."
+        "관망도 분석: 설치 위치를 선정하기 위해 기존 상수도 관망도를 분석합니다.",
+        "센서부 부착: 맨홀 내 밸브 위치에 자석식 센서를 부착합니다.",
+        "로거부 설치: 맨홀 상단 벽에 로거부를 안전하게 부착합니다.",
+        "안테나 설치: 무선 통신이 가능하도록 안테나를 최적 위치에 설치합니다."
       ],
-      note: "일반 맨홀과 소형 제수변 모두 간편 설치 가능"
+      note: "맨홀당 단 5분 설치 · 기존 방식 대비 80% 이상 시간 단축 (설치 유형: 맨홀(일반) / 소형 제수변)"
     },
     {
       title: "2단계 · 데이터 수집",
       img: "img/cloud-daily.png",
       alt: "24시간 수집된 상수 도관음 측정 데이터 차트",
       list: [
-        "24시간 상시로 상수 도관음과 측정 데이터를 수집합니다.",
-        "집중시간(02시~04시)에는 5분 간격으로 정밀 측정합니다.",
-        "수집된 데이터와 도관음은 무선 통신망으로 자동 전송됩니다."
+        "24시간 데이터 수집: 일반 시간대에는 상시적으로 데이터를 수집하여 누수 징후를 모니터링합니다.",
+        "집중 시간 모니터링: 누수음 탐지에 최적화된 심야 시간대(02시~04시)에 5분 간격으로 집중 측정합니다.",
+        "전송 데이터: 설치 지점의 상수도관음, 24시간 수집된 측정 데이터, 시간대별 누수의심 수치, 배터리 상태 및 장비 정보."
       ],
-      note: "야간 집중측정(02~04시, 5분 간격)으로 정확한 소음 포착"
+      note: "교통량과 생활소음이 적은 심야 시간대 집중 측정으로 오탐지 최소화"
     },
     {
       title: "3단계 · 측정 데이터 확인",
-      img: "img/cloud-map.png",
-      alt: "클라우드 지도에서 정상(Green) 및 의심(Red) 상태 확인",
+      img: "img/cloud-map.jpg",
+      alt: "클라우드 지도에서 정상(Blue) 및 누수 의심(Red) 상태 확인",
       list: [
-        "수신된 데이터는 중앙 클라우드 시스템에 실시간 반영됩니다.",
-        "Green Color: 누수 없음 (정상 구간)",
-        "Red Color: 누수 가능성 있음 (중점 확인 대상)"
+        "수신된 데이터는 중앙 클라우드 시스템으로 전송되어 실시간으로 분석됩니다.",
+        "관리자는 웹 인터페이스 대시보드에서 여러 설치 지점의 상태를 한눈에 파악합니다.",
+        "Blue: 정상 상태의 관로 구간 / Red: 누수 의심 구간, 즉시 점검 필요.",
+        "경보 발생 시 담당자에게 자동 알림을 전송합니다."
       ],
-      note: "현장 방문 전 관제실에서 의심 지역을 즉시 선별"
+      note: "경보 발생 시 담당자에게 자동 알림 전송"
     },
     {
       title: "4단계 · 누수 위치 측정",
-      img: "img/cloud-loc.png",
+      img: "img/cloud-loc.jpg",
       alt: "두 지점 간 거리·관종 입력으로 누수 위치 탐색 화면",
       list: [
-        "의심 위치의 누수음을 직접 청취해 누수 여부를 추가 확인합니다.",
-        "두 지점 간 거리와 관종 정보를 입력합니다.",
-        "독자 신호처리기술로 정확한 누수 의심 위치를 산출합니다."
+        "측정된 데이터 분석: 시스템에서 수집된 데이터 중 누수 의심 위치를 확인합니다.",
+        "누수음 청취 확인: 녹음된 도관음을 청취하여 의심 위치의 누수 여부를 추가로 확인합니다.",
+        "관로 정보 입력: 두 측정 지점 간 거리 및 관종 정보를 시스템에 입력합니다.",
+        "누수 위치 산출: 시스템이 자동으로 정확한 누수 위치를 계산하여 표시합니다."
       ],
-      note: "불필요한 굴착 및 반복 현장 방문 비용 절감"
+      note: "독자 신호처리 알고리즘으로 정확도 향상 · 불필요한 도로 굴착 최소화"
     }
   ];
 
@@ -1222,17 +1886,22 @@
   const stepImgWrap = document.getElementById("stepImgWrap");
   let currentStep = 0;
 
+  function applyStep(idx) {
+    currentStep = idx;
+    const s = steps[idx];
+    stepImg.src = s.img;
+    stepImg.alt = s.alt;
+    stepImg.className = (idx === 2) ? "contain" : "";
+    stepTitle.textContent = s.title;
+    stepList.innerHTML = s.list.map(item => `<li>${item}</li>`).join("");
+    stepNote.textContent = s.note;
+  }
+
   tabs.forEach(tab => {
     tab.addEventListener("click", () => {
       const idx = Number(tab.dataset.step);
-      currentStep = idx;
       tabs.forEach(t => t.setAttribute("aria-selected", t === tab ? "true" : "false"));
-      const s = steps[idx];
-      stepImg.src = s.img;
-      stepImg.alt = s.alt;
-      stepTitle.textContent = s.title;
-      stepList.innerHTML = s.list.map(item => `<li>${item}</li>`).join("");
-      stepNote.textContent = s.note;
+      applyStep(idx);
     });
   });
 
